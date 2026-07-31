@@ -150,4 +150,8 @@ The following tests were completed successfully:
 - Deployment on Web02
 - Load balancing through HAProxy
 
+## Demo video
+
+Link to the demo video: https://drive.google.com/file/d/1awGOalcxHzimWpibYIUt0w5wVD6rYGwM/view?usp=sharing
+
 
