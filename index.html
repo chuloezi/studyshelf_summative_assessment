@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyShelf</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>StudyShelf</h1>
+      <p>Find books and learning resources for your studies.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-section">
+  <h2>What are you studying today?</h2>
+
+  <p class="search-help">
+    Search by title, author, or subject to discover useful learning resources.
+  </p>
+
+  <form id="searchForm">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by title, author, or subject..."
+          aria-label="Search for books"
+        >
+        <button type="submit">Search</button>
+      </form>
+      <div class="popular-searches">
+    <p>Popular searches:</p>
+
+    <button class="topic-button" type="button">Python</button>
+    <button class="topic-button" type="button">Networking</button>
+    <button class="topic-button" type="button">Web Development</button>
+    <button class="topic-button" type="button">Cyber Security</button>
+    <button class="topic-button" type="button">Databases</button>
+</div>
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="controls" class="controls hidden">
+      <label for="yearFilter">Published after:</label>
+      <select id="yearFilter">
+        <option value="0">Any year</option>
+        <option value="2000">2000</option>
+        <option value="2010">2010</option>
+        <option value="2015">2015</option>
+        <option value="2020">2020</option>
+      </select>
+
+      <label for="sortSelect">Sort by:</label>
+      <select id="sortSelect">
+        <option value="relevance">Relevance</option>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="title">Title A–Z</option>
+      </select>
+    </section>
+
+    <section class="results-section">
+      <h2 id="resultsHeading" class="hidden">
+Search Results
+</h2>
+      <p id="resultsCount"></p>
+      <div id="results" class="book-grid"></div>
+    </section>
+
+    <section class="saved-section">
+      <div class="section-heading">
+  <div>
+    <h2>My Study Shelf</h2>
+    <p id="savedCount">Books you have saved for later.</p>
+  </div>
+
+  <button id="clearShelfButton" class="secondary-button">
+    Clear shelf
+  </button>
+</div>
+
+<p id="savedMessage" class="empty-message">
+  You have not saved any books yet. Search for a book and click
+  “Save Book” to add it here.
+</p>
+      <div id="savedBooks" class="book-grid"></div>
+    </section>
+  </main>
+
+<footer>
+  <p><strong>StudyShelf</strong></p>
+  <p>Created for a Web Infrastructure course project.</p>
+  <p>Book information provided by the Open Library API.</p>
+</footer>
+
+  <script src="script.js?v=1"></script>
+</body>
+</html>

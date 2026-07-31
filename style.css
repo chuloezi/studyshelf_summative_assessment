@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f7f3ea;
+  color: #243447;
+  line-height: 1.5;
+}
+
+header {
+  background-color: #3f675f;
+  color: white;
+  padding: 38px 20px;
+  text-align: center;
+}
+
+.header-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 2.4rem;
+}
+
+header p {
+  margin: 0;
+}
+
+main {
+  width: min(1100px, 92%);
+  margin: 30px auto;
+}
+
+.search-section {
+  background-color: white;
+  padding: 28px;
+  border-radius: 10px;
+  border: 1px solid #ddd6c8;
+  text-align: center;
+}
+
+.search-section h2 {
+  margin-top: 0;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  max-width: 720px;
+  margin: 20px auto 0;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #9da7a4;
+  border-radius: 6px;
+}
+
+button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: #52796f;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #3f675f;
+}
+
+.message {
+  min-height: 24px;
+  margin-bottom: 0;
+  color: #9a4f32;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 16px;
+  background-color: #eee8dc;
+  border-radius: 8px;
+}
+
+select {
+  padding: 8px;
+  border: 1px solid #9da7a4;
+  border-radius: 5px;
+  background-color: white;
+}
+
+.results-section,
+.saved-section {
+  margin-top: 32px;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  background-color: white;
+  border: 1px solid #ddd6c8;
+  transition:0.2s;
+  border-radius: 9px;
+  padding: 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card img {
+  width: 128px;
+  height: 185px;
+  object-fit: cover;
+  margin: 0 auto 14px;
+  border-radius: 4px;
+  background-color: #e7e2d8;
+}
+
+.book-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.book-card p {
+  margin: 4px 0;
+  font-size: 0.92rem;
+}
+
+.book-description {
+  color: #52605e;
+}
+
+.card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.card-buttons a,
+.card-buttons button {
+  display: inline-block;
+  text-decoration: none;
+  padding: 8px 11px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
+.card-buttons a {
+  background-color: #dce8e4;
+  color: #24443d;
+}
+
+.secondary-button,
+.remove-button {
+  background-color: #896a5d;
+}
+
+.secondary-button:hover,
+.remove-button:hover {
+  background-color: #705448;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-heading h2,
+.section-heading p {
+  margin: 0;
+}
+
+.empty-message {
+  background-color: #eee8dc;
+  padding: 14px;
+  border-radius: 7px;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  margin-top: 45px;
+  padding: 24px 20px;
+  background-color: #243447;
+  color: white;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 4px 0;
+}
+
+@media (max-width: 600px) {
+  form {
+    flex-direction: column;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.book-placeholder {
+  width: 128px;
+  height: 185px;
+  margin: 0 auto 14px;
+  border-radius: 4px;
+  background-color: #e7e2d8;
+  color: #5d6765;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  font-size: 0.9rem;
+}
+
+.search-help {
+  margin-top: -8px;
+  color: #5d6765;
+}
+
+.book-card h3 {
+  min-height: 50px;
+}
+
+.book-description {
+  min-height: 48px;
+}
+
+.card-buttons button,
+.card-buttons a {
+  flex: 1;
+  text-align: center;
+}
+
+.popular-searches{
+    margin-top:20px;
+}
+
+.popular-searches p{
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
+.topic-button{
+    background:#e8ece8;
+    color:#243447;
+    border:1px solid #cfd6d3;
+    padding:8px 14px;
+    border-radius:20px;
+    margin:4px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.topic-button:hover{
+    background:#52796f;
+    color:white;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+button:focus,
+input:focus,
+select:focus,
+a:focus {
+  outline: 3px solid #d29b63;
+  outline-offset: 2px;
+}
