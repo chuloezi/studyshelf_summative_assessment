@@ -1,136 +1,153 @@
-# StudyShelf
+# StudyShelf – Student Book & Learning Resource Finder
 
-StudyShelf is a simple web application that helps students find books and learning resources for their studies.
+## Project Overview
 
-## Purpose
-
-I created StudyShelf because students often need books for assignments and revision, but searching through different websites can take time. The application allows users to search for useful books in one place and save them for later.
+StudyShelf is a simple web application that helps students search for books and learning resources using the Open Library API. Students can search by title, author, or subject, view book information, and save books they want to read later.
 
 ## Features
 
-- Search by title, author, or subject
-- Use popular search buttons
+- Search for books using the Open Library API
+- Display book cover, title, author, and publication year
+- Save books to a personal study shelf
+- Remove all saved books with one click
+- Prevent duplicate books from being saved
+- Sort search results by relevance or publication year
 - Filter books by publication year
-- Sort results by relevance, newest, oldest, or title
-- Save books to My Study Shelf
-- Remove individual saved books
-- Clear all saved books
-- Prevent duplicate saves
-- Keep saved books after refreshing by using localStorage
-- Show friendly loading, error, no-result, and missing-data messages
-- Responsive layout for smaller screens
+- Responsive layout for desktop and mobile devices
+- Error handling for invalid searches and network problems
 
-## Technologies Used
+---
 
-- HTML
-- CSS
-- JavaScript
-- Open Library Search API
-- Open Library Covers API
-- Browser localStorage
+## External APIs Used
 
-## APIs Used
+### Open Library Search API
 
-StudyShelf uses the Open Library Search API to retrieve book titles, authors, subjects, publication years, cover IDs, and links.
+Used to search for books based on a keyword entered by the user.
 
-Official Search API documentation:
+Example:
 
-https://openlibrary.org/dev/docs/api/search
+https://openlibrary.org/search.json?q=python
 
-Book cover images are provided by the Open Library Covers API.
+Documentation:
 
-Official Covers API documentation:
+https://openlibrary.org/developers/api
+
+---
+
+### Open Library Covers API
+
+Used to display book cover images.
+
+Example:
+
+https://covers.openlibrary.org/b/id/240726-M.jpg
+
+Documentation:
 
 https://openlibrary.org/dev/docs/api/covers
 
-Open Library is a project of the Internet Archive.
 
-## API Authentication
-
-The Open Library APIs used by StudyShelf do not require an API key for this project. The repository therefore contains no API credentials, passwords, or authentication tokens.
-
-## Running the Project Locally
+## How to Run the Project Locally
 
 1. Download or clone the repository.
-2. Open the project folder in Visual Studio Code.
-3. Open a terminal inside the project folder.
-4. Run:
 
-```powershell
-py -m http.server 8000
+2. Open the project folder.
+
+3. Start a local server.
+
+Example:
+
+```
+python -m http.server 8000
 ```
 
-5. Open the following address in a browser:
+4. Open your browser.
 
-```text
+```
 http://localhost:8000
 ```
 
-6. Keep the terminal running while using the application.
-7. Press `Ctrl + C` in the terminal when finished.
 
-## Project Structure
-
-```text
-studyshelf/
-├── index.html
-├── style.css
-├── script.js
-├── README.md
-└── .gitignore
-```
-
-## Error Handling
-
-StudyShelf handles several common problems:
-
-- Empty search input
-- No books returned by the API
-- API or network failure
-- Missing authors
-- Missing publication dates
-- Missing subjects
-- Missing or broken cover images
-- Duplicate saved books
-
-## Challenges and Solutions
-
-One challenge was that book records do not always contain the same information. Some books have no cover, author, subject, or publication date. I handled this by showing placeholder text and a no-cover message.
-
-I originally tested the Google Books API, but the requests were rate-limited. I changed to the Open Library API because it provided the required book information more reliably for this project.
-
-Another challenge was keeping saved books after refreshing the browser. I solved this by using localStorage.
-
-## Security
-
-- No API key is required.
-- No passwords or private server credentials are stored in the project.
-- External links open with `rel="noopener noreferrer"`.
-- Text received from the API is escaped before being added to the page.
-- `.gitignore` excludes environment files that could contain secrets.
 
 ## Deployment
 
-The final application will be deployed to Web01 and Web02. LB01 will be configured to distribute requests between both web servers.
+The application was deployed using the school's cloud infrastructure.
 
-The exact commands, server addresses, web-root paths, load-balancer configuration, and deployment testing evidence will be added after the school-server deployment is completed.
+### Web Servers
 
-## Testing the Deployment
+**Web01**
 
-After deployment, this section will document:
+IP Address:
 
-- Direct testing of Web01
-- Direct testing of Web02
-- Testing through LB01
-- Web-server configuration checks
-- Evidence that requests reach both backend servers
+```
+13.221.223.125
+```
 
-## Demo Video
+**Web02**
 
-The demonstration video link will be added here after recording.
+IP Address:
 
-## Deployed Application
+```
+100.58.205.138
+```
 
-The LB01 application link will be added here after deployment.
+Both web servers use **Nginx** to serve the StudyShelf application.
+
+The project files (`index.html`, `style.css`, and `script.js`) were copied to:
+
+```
+/var/www/html
+```
+
+Nginx configuration was tested using:
+
+```
+sudo nginx -t
+```
+
+and then reloaded using:
+
+```
+sudo systemctl reload nginx
+```
+
+
+
+### Load Balancer
+
+The application is accessed through **HAProxy** running on:
+
+```
+52.91.227.201
+```
+
+HAProxy distributes incoming requests between Web01 and Web02.
+
+The configuration was verified using:
+
+```
+sudo haproxy -c -f /etc/haproxy/haproxy.cfg
+```
+
+Testing confirmed that requests were successfully served by both backend web servers.
+
+
+
+## Testing
+
+The following tests were completed successfully:
+
+- Search for books
+- Empty search validation
+- Search with no results
+- Save book
+- Prevent duplicate saved books
+- Clear saved shelf
+- Sort search results
+- Filter by publication year
+- Responsive layout on different screen sizes
+- Deployment on Web01
+- Deployment on Web02
+- Load balancing through HAProxy
 
 
